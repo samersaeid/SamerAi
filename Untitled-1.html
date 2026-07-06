@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دورات في الذكاء الاصطناعي وهندسة البيانات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Cairo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#101425;
+    --ink-soft:#234531;
+    --paper:#F3EEE2;
+    --paper-dim:#e9e2d0;
+    --gold:#C9A227;
+    --teal:#3E7C7A;
+    --line: rgba(16,20,37,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Cairo', sans-serif;
+    line-height:1.7;
+  }
+  .noise{
+    position:fixed; inset:0; pointer-events:none; opacity:0.035; z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+ 
+  header{
+    position:relative;
+    padding:5rem 1.5rem 6rem;
+    background:
+      radial-gradient(1200px 500px at 15% -10%, rgba(201,162,39,0.16), transparent 60%),
+      radial-gradient(900px 500px at 90% 0%, rgba(62,124,122,0.18), transparent 60%),
+      var(--ink);
+    color:var(--paper);
+    text-align:center;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute; right:0; bottom:0; left:0; height:60px;
+    background:var(--paper);
+    clip-path: polygon(0 100%, 100% 100%, 100% 40%, 92% 60%, 84% 35%, 76% 62%, 68% 30%, 60% 58%, 52% 32%, 44% 60%, 36% 34%, 28% 62%, 20% 32%, 12% 58%, 4% 30%, 0 55%);
+  }
+  .eyebrow{
+    font-family:'Tajawal', sans-serif;
+    letter-spacing:.08em;
+    font-size:.85rem;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:1.1rem;
+    font-weight:700;
+  }
+  h1{
+    font-family:'Tajawal', sans-serif;
+    font-weight:900;
+    font-size:clamp(2rem, 5vw, 3.1rem);
+    margin:0 0 1rem;
+    line-height:1.3;
+  }
+  header p.sub{
+    max-width:640px;
+    margin:0 auto;
+    color:rgba(243,238,226,0.78);
+    font-size:1.05rem;
+  }
+ 
+  main{
+    max-width:880px;
+    margin:0 auto;
+    padding:0 1.5rem 4rem;
+    position:relative;
+    z-index:1;
+  }
+ 
+  .path{
+    margin-top:-2.4rem;
+    display:flex;
+    flex-direction:column;
+    gap:1.1rem;
+  }
+ 
+  .stop{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    gap:1.2rem;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.5rem 1.6rem;
+    box-shadow:0 1px 2px rgba(16,20,37,0.04);
+    position:relative;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .stop:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 28px -14px rgba(16,20,37,0.28);
+    border-color:rgba(201,162,39,0.5);
+  }
+  .num{
+    font-family:'Tajawal', sans-serif;
+    font-weight:900;
+    font-size:1.6rem;
+    color:var(--gold);
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding-top:.15rem;
+  }
+  .stop-body h2{
+    font-family:'Tajawal', sans-serif;
+    font-size:1.15rem;
+    font-weight:700;
+    margin:0 0 .35rem;
+    color:var(--ink);
+  }
+  .stop-body h2 .en{
+    display:block;
+    font-family:'Cairo', sans-serif;
+    font-weight:500;
+    font-size:.82rem;
+    color:var(--teal);
+    letter-spacing:.02em;
+    margin-bottom:.25rem;
+    direction:ltr;
+    text-align:right;
+  }
+  .stop-body p{
+    margin:0 0 .9rem;
+    color:var(--ink-soft);
+    font-size:.95rem;
+  }
+  .stop-body a{
+    display:inline-flex;
+    align-items:center;
+    gap:.4rem;
+    font-family:'Tajawal', sans-serif;
+    font-weight:700;
+    font-size:.88rem;
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:2px solid var(--gold);
+    padding-bottom:2px;
+  }
+  .stop-body a:hover{ color:var(--teal); border-color:var(--teal); }
+  .stop-body a::after{ content:"←"; font-size:.95em; }
+ 
+  .divider{
+    text-align:center;
+    margin:2.6rem 0 1.4rem;
+    font-family:'Tajawal', sans-serif;
+    color:var(--ink-soft);
+    font-weight:700;
+    font-size:.95rem;
+    position:relative;
+  }
+  .divider::before, .divider::after{
+    content:"";
+    position:absolute; top:50%; width:38%;
+    height:1px; background:var(--line);
+  }
+  .divider::before{ right:0; }
+  .divider::after{ left:0; }
+ 
+  footer{
+    text-align:center;
+    padding:3rem 1.5rem 3.2rem;
+    background:var(--ink);
+    color:rgba(243,238,226,0.85);
+  }
+  .footer-name{
+    font-family:'Tajawal', sans-serif;
+    font-weight:900;
+    font-size:1.15rem;
+    color:var(--paper);
+    letter-spacing:.01em;
+    direction:ltr;
+  }
+  .footer-phone{
+    margin-top:.35rem;
+    font-family:'Cairo', sans-serif;
+    color:var(--gold);
+    font-size:1rem;
+    direction:ltr;
+    display:inline-block;
+  }
+  .footer-note{
+    margin-top:1.1rem;
+    font-size:.82rem;
+    color:rgba(243,238,226,0.45);
+    font-family:'Cairo', sans-serif;
+  }
+  .footer-line{
+    width:52px; height:2px; background:var(--gold);
+    margin:1.4rem auto;
+    border-radius:2px;
+    opacity:.7;
+  }
+ 
+  @media (max-width:520px){
+    .stop{ grid-template-columns:40px 1fr; padding:1.2rem; gap:.8rem;}
+    .num{ font-size:1.2rem; }
+  }
+ 
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--teal);
+    outline-offset:2px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .stop{ transition:none; }
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+ 
+<header>
+  <div class="eyebrow">دليل مصادر التعلّم</div>
+  <h1>مسار التعلّم في الذكاء الاصطناعي<br>وهندسة البيانات</h1>
+  <p class="sub">مجموعة مختارة من الدورات والشهادات المعتمدة من كبرى الشركات والمنصات العالمية، مرتّبة من الأساسيات إلى التخصص.</p>
+</header>
+ 
+<main>
+  <div class="path">
+ 
+    <div class="stop">
+      <div class="num">١</div>
+      <div class="stop-body">
+        <h2><span class="en">AI For Everyone</span>الذكاء الاصطناعي للجميع</h2>
+        <p>دورة تمهيدية من DeepLearning.AI عبر Coursera، لفهم أساسيات الذكاء الاصطناعي دون الحاجة لخلفية تقنية.</p>
+        <a href="https://www.coursera.org/learn/ai-for-everyone" target="_blank" rel="noopener">الذهاب إلى الدورة</a>
+      </div>
+    </div>
+ 
+    <div class="stop">
+      <div class="num">٢</div>
+      <div class="stop-body">
+        <h2><span class="en">Generative AI for Everyone</span>الذكاء الاصطناعي التوليدي للجميع</h2>
+        <p>دورة من DeepLearning.AI عبر Coursera تشرح مفاهيم الذكاء الاصطناعي التوليدي وتطبيقاته العملية.</p>
+        <a href="https://www.coursera.org/learn/generative-ai-for-everyone" target="_blank" rel="noopener">الذهاب إلى الدورة</a>
+      </div>
+    </div>
+ 
+    <div class="stop">
+      <div class="num">٣</div>
+      <div class="stop-body">
+        <h2><span class="en">DeepLearning.AI Courses</span>دورات DeepLearning.AI</h2>
+        <p>مجموعة متنوعة من دورات تعلّم الآلة والذكاء الاصطناعي، من الأساسيات وحتى المواضيع المتقدمة.</p>
+        <a href="https://www.deeplearning.ai/courses" target="_blank" rel="noopener">استعراض الدورات</a>
+      </div>
+    </div>
+ 
+    <div class="stop">
+      <div class="num">٤</div>
+      <div class="stop-body">
+        <h2><span class="en">Microsoft Learn</span>منصة مايكروسوفت التعليمية</h2>
+        <p>مسارات تدريبية متنوعة ومجانية لمنتجات وتقنيات مايكروسوفت، بما فيها الذكاء الاصطناعي والسحابة.</p>
+        <a href="https://learn.microsoft.com/ar-sa/training/browse/" target="_blank" rel="noopener">استعراض المسارات</a>
+      </div>
+    </div>
+ 
+    <div class="stop">
+      <div class="num">٥</div>
+      <div class="stop-body">
+        <h2><span class="en">NVIDIA Training</span>التدريب من إنفيديا</h2>
+        <p>مسارات تدريبية من NVIDIA تشمل الذكاء الاصطناعي وتعلّم الآلة والحوسبة المتسارعة.</p>
+        <a href="https://www.nvidia.com/en-us/training/" target="_blank" rel="noopener">استعراض التدريب</a>
+      </div>
+    </div>
+ 
+    <div class="stop">
+      <div class="num">٦</div>
+      <div class="stop-body">
+        <h2><span class="en">AWS Machine Learning Learning Plan</span>خطة تعلّم الآلة من AWS</h2>
+        <p>خطة تعلّم مجانية من أمازون AWS لتعلّم أساسيات تعلّم الآلة خطوة بخطوة.</p>
+        <a href="https://aws.amazon.com/ar/free/machine-learning/" target="_blank" rel="noopener">بدء الخطة</a>
+      </div>
+    </div>
+ 
+    <div class="divider">شهادات احترافية معتمدة</div>
+ 
+    <div class="stop">
+      <div class="num">٧</div>
+      <div class="stop-body">
+        <h2><span class="en">AWS Certified Data Engineer – Associate</span>شهادة مهندس بيانات معتمد من AWS</h2>
+        <p>شهادة احترافية معتمدة من أمازون AWS لمهندسي البيانات.</p>
+        <a href="https://aws.amazon.com/ar/certification/certified-data-engineer-associate/" target="_blank" rel="noopener">تفاصيل الشهادة</a>
+      </div>
+    </div>
+ 
+    <div class="stop">
+      <div class="num">٨</div>
+      <div class="stop-body">
+        <h2><span class="en">Microsoft Certified: Azure AI Engineer Associate</span>شهادة مهندس ذكاء اصطناعي معتمد لبيئة Azure</h2>
+        <p>شهادة احترافية من مايكروسوفت لمهندسي حلول الذكاء الاصطناعي على منصة Azure، متوفرة عبر Coursera.</p>
+        <a href="https://www.coursera.org/learn/packt-microsoft-certified-azure-ai-engineer-associate-uy8x2" target="_blank" rel="noopener">تفاصيل الشهادة</a>
+      </div>
+    </div>
+ 
+    <div class="stop">
+      <div class="num">٩</div>
+      <div class="stop-body">
+        <h2><span class="en">IAPP – AIGP</span>شهادة محترف حوكمة الذكاء الاصطناعي</h2>
+        <p>شهادة AI Governance Professional من IAPP، الجمعية الدولية لمتخصصي الخصوصية.</p>
+        <a href="https://iapp.org/certify/aigp" target="_blank" rel="noopener">تفاصيل الشهادة</a>
+      </div>
+    </div>
+ 
+    <div class="stop">
+      <div class="num">١٠</div>
+      <div class="stop-body">
+        <h2><span class="en">ARTIBA AI Engineer (AIE) — Practice Exams</span>اختبارات تجريبية لشهادة مهندس الذكاء الاصطناعي</h2>
+        <p>اختبارات تجريبية على منصة Udemy للاستعداد لشهادة مهندس الذكاء الاصطناعي من ARTIBA.</p>
+        <a href="https://www.udemy.com/course/artiba-ai-engineer-aie-certification-practice-exams/" target="_blank" rel="noopener">الذهاب إلى الاختبارات</a>
+      </div>
+    </div>
+ 
+  </div>
+</main>
+ 
+<footer>
+  <div class="footer-line"></div>
+  <div class="footer-name">Eng. Sameraljohanni</div>
+  <div class="footer-phone">0565268784</div>
+  <div class="footer-note">اجتهاد شخصي</div>
+</footer>
+ 
+</body>
+</html>
+ 
